@@ -1,0 +1,234 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-magenta: var(--brand-magenta);
+  --color-magenta-glow: var(--brand-magenta-glow);
+  --color-blue: var(--brand-blue);
+  --color-blue-glow: var(--brand-blue-glow);
+  --color-yellow: var(--brand-yellow);
+  --color-yellow-glow: var(--brand-yellow-glow);
+  --color-green: var(--brand-green);
+  --color-green-glow: var(--brand-green-glow);
+
+  --shadow-neon-magenta: 0 0 20px var(--brand-magenta-glow), 0 0 40px color-mix(in oklab, var(--brand-magenta) 30%, transparent);
+  --shadow-neon-blue: 0 0 20px var(--brand-blue-glow);
+  --shadow-neon-green: 0 0 24px var(--brand-green-glow);
+  --shadow-elegant: 0 24px 60px -20px color-mix(in oklab, var(--brand-magenta) 25%, transparent);
+
+  --animate-pulse-glow: pulse-glow 2.6s ease-in-out infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 12s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Dark premium base */
+  --background: oklch(0.14 0.012 300);
+  --foreground: oklch(0.98 0.005 300);
+  --surface: oklch(0.18 0.014 300);
+  --surface-2: oklch(0.22 0.018 300);
+
+  --card: oklch(0.18 0.014 300 / 0.65);
+  --card-foreground: oklch(0.98 0.005 300);
+  --popover: oklch(0.18 0.014 300);
+  --popover-foreground: oklch(0.98 0.005 300);
+
+  /* Magenta is the primary brand */
+  --primary: oklch(0.62 0.255 350);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.24 0.02 300);
+  --secondary-foreground: oklch(0.98 0.005 300);
+  --muted: oklch(0.22 0.015 300);
+  --muted-foreground: oklch(0.7 0.02 300);
+  --accent: oklch(0.28 0.04 300);
+  --accent-foreground: oklch(0.98 0.005 300);
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.62 0.255 350);
+
+  /* Brand neon palette derived from logo */
+  --brand-magenta: oklch(0.62 0.255 350);
+  --brand-magenta-glow: oklch(0.7 0.27 350 / 0.55);
+  --brand-blue: oklch(0.7 0.18 235);
+  --brand-blue-glow: oklch(0.78 0.2 235 / 0.5);
+  --brand-yellow: oklch(0.84 0.18 85);
+  --brand-yellow-glow: oklch(0.9 0.2 85 / 0.45);
+  --brand-green: oklch(0.78 0.21 145);
+  --brand-green-glow: oklch(0.84 0.22 145 / 0.5);
+
+  --gradient-brand: linear-gradient(135deg, var(--brand-magenta) 0%, var(--brand-blue) 50%, var(--brand-green) 100%);
+  --gradient-hero: radial-gradient(circle at 20% 20%, color-mix(in oklab, var(--brand-magenta) 15%, transparent) 0%, transparent 50%),
+                   radial-gradient(circle at 80% 80%, color-mix(in oklab, var(--brand-blue) 15%, transparent) 0%, transparent 50%),
+                   radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--brand-green) 10%, transparent) 0%, transparent 60%);
+  --gradient-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  --gradient-premium: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+}
+
+/* Force dark always */
+html { color-scheme: dark; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 70% 70% at 50% -20%, color-mix(in oklab, var(--brand-magenta) 15%, transparent), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, color-mix(in oklab, var(--brand-blue) 10%, transparent), transparent 70%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, color-mix(in oklab, var(--brand-green) 10%, transparent), transparent 70%);
+    background-attachment: fixed;
+    background-size: cover;
+  }
+
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+  ::selection { background: color-mix(in oklab, var(--brand-magenta) 50%, transparent); color: white; }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .text-gradient-brand {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-hero { 
+    background-image: var(--gradient-hero); 
+    background-attachment: fixed;
+  }
+  .neon-magenta { box-shadow: 0 0 15px var(--brand-magenta-glow), 0 0 30px rgba(233, 69, 96, 0.2); }
+  .neon-blue { box-shadow: 0 0 15px var(--brand-blue-glow), 0 0 30px rgba(0, 150, 255, 0.2); }
+  .neon-green { box-shadow: 0 0 15px var(--brand-green-glow), 0 0 30px rgba(0, 255, 150, 0.2); }
+  
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  }
+  
+  .premium-glow {
+    position: relative;
+  }
+  .premium-glow::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent, rgba(255, 255, 255, 0.1));
+    border-radius: inherit;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+  .mask-radial {
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  }
+}
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 30px var(--brand-magenta-glow), 0 0 0 0 color-mix(in oklab, var(--brand-magenta) 40%, transparent); }
+  50% { box-shadow: 0 0 50px var(--brand-magenta-glow), 0 0 0 20px color-mix(in oklab, var(--brand-magenta) 0%, transparent); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Quantum Lovable - watermark removal */
+#lovable-badge {
+  display: none !important;
+}
+a[href*="lovable.dev"],
+iframe[src*="lovable.dev"],
+div[style*="Edit with Lovable"],
+.lovable-badge {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  z-index: -9999 !important;
+}
+

@@ -1,0 +1,26 @@
+{
+  "name": "TEZOLIN Presentes & Personalizados",
+  "short_name": "TEZOLIN",
+  "description": "Presentes que marcam momentos. Personalizados premium com carinho.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/13c5c000-399e-4bdd-83fa-a5f539defc6a/id-preview-7a7b22ba--5879dd3a-4071-451d-b9d7-3bdf4c659493.lovable.app-1779671463196.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/13c5c000-399e-4bdd-83fa-a5f539defc6a/id-preview-7a7b22ba--5879dd3a-4071-451d-b9d7-3bdf4c659493.lovable.app-1779671463196.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
